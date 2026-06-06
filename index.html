@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ludo Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🎲 Ludo</h1>
+            <div class="header-controls">
+                <button id="darkModeToggle" title="Dark Mode">🌙</button>
+                <button id="restartBtn">Restart</button>
+                <button id="newGameBtn">New Game</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="gameContainer">
+                <div id="boardWrapper">
+                    <canvas id="boardCanvas"></canvas>
+                </div>
+
+                <aside id="sidebar">
+                    <div id="playersPanel">
+                        <div class="player-card" data-player="0">
+                            <span class="player-dot red"></span>
+                            <span class="player-name">Vineet</span>
+                            <span class="player-status" id="status-0">Waiting</span>
+                            <span class="player-tokens-home" id="home-0">4/4</span>
+                        </div>
+                        <div class="player-card" data-player="1">
+                            <span class="player-dot blue"></span>
+                            <span class="player-name">Satendra</span>
+                            <span class="player-status" id="status-1">Waiting</span>
+                            <span class="player-tokens-home" id="home-1">4/4</span>
+                        </div>
+                        <div class="player-card" data-player="2">
+                            <span class="player-dot green"></span>
+                            <span class="player-name">Reena</span>
+                            <span class="player-status" id="status-2">Waiting</span>
+                            <span class="player-tokens-home" id="home-2">4/4</span>
+                        </div>
+                        <div class="player-card" data-player="3">
+                            <span class="player-dot yellow"></span>
+                            <span class="player-name">Shivani</span>
+                            <span class="player-status" id="status-3">Waiting</span>
+                            <span class="player-tokens-home" id="home-3">4/4</span>
+                        </div>
+                    </div>
+
+                    <div id="controls">
+                        <div id="turnIndicator">Vineet's Turn</div>
+                        <div id="diceContainer">
+                            <div id="diceFace">?</div>
+                            <div id="diceResult">Roll the dice!</div>
+                            <div id="turnTimer">30s</div>
+                        </div>
+                        <button id="mainRollBtn" class="btn-roll">🎲 Roll</button>
+                    </div>
+
+                    <div id="scoreboard">
+                        <h3>Scoreboard</h3>
+                        <div id="scores">
+                            <div class="score-row"><span class="red-text">Vineet:</span><span>0</span></div>
+                            <div class="score-row"><span class="blue-text">Satendra:</span><span>0</span></div>
+                            <div class="score-row"><span class="green-text">Reena:</span><span>0</span></div>
+                            <div class="score-row"><span class="yellow-text">Shivani:</span><span>0</span></div>
+                        </div>
+                    </div>
+
+                    <div id="moveHistory">
+                        <h3>Move History</h3>
+                        <div id="historyLog"></div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div id="confettiContainer"></div>
+
+    <div id="winModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="winnerName">🏆 Winner!</h2>
+            <p id="winnerDetails"></p>
+            <button id="winRestartBtn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
